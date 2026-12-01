@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Day01/Day01.fsproj" />
+  <Project Path="Prelude/Prelude.fsproj" />
+</Solution>
