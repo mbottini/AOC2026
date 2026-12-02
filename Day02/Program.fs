@@ -1,23 +1,32 @@
 ﻿open Prelude
 
-let offset c =
+type Color =
+    | Red = 0
+    | Orange = 1
+    | Yellow = 2
+    | Green = 3
+    | Blue = 4
+    | Violet = 5
+
+let parse c =
     match c with
-    | 'r' -> 0
-    | 'o' -> 1
-    | 'y' -> 2
-    | 'g' -> 3
-    | 'b' -> 4
-    | 'v' -> 5
+    | 'r' -> Color.Red
+    | 'o' -> Color.Orange
+    | 'y' -> Color.Yellow
+    | 'g' -> Color.Green
+    | 'b' -> Color.Blue
+    | 'v' -> Color.Violet
     | _ -> failwith "invalid char"
 
+let parseFileSeq: seq<string> -> seq<Color> = Seq.head >> Seq.map parse
+
 let distance c1 c2 =
-    match (offset c2) - (offset c1) with
+    match int c2 - int c1 with
     | 0 -> 6
     | n -> (n + 6) % 6
 
-let part1: seq<string> -> string =
-    Seq.head
-    >> cons 'r'
+let part1: seq<Color> -> string =
+    cons Color.Red
     >> pairwise
     >> Seq.map (uncurry distance)
     >> Seq.fold (+) 0
@@ -34,9 +43,8 @@ let step (c, mp) =
 
 
 let part2 sq =
-    let s = Seq.head sq
-    let path = Seq.unfold step ('r', frequencies s) |> System.String.Concat
-    part1 (Seq.singleton path)
+    Seq.unfold step (Color.Red, frequencies sq) |> part1
 
 [<EntryPoint>]
-let main args = runner part1 part2 args
+let main args =
+    runner (parseFileSeq >> part1) (parseFileSeq >> part2) args
