@@ -10,6 +10,9 @@ let uncurry3 f = fun (x, y, z) -> f x y z
 let flip f = fun x y -> f y x
 let ignore2 _ _ = ()
 
+let inc x = x + 1
+let dec x = x - 1
+
 let split (delim: char) (s: string) =
     s.Split(
         delim,
@@ -181,6 +184,14 @@ let frequencies xs =
         Option.orElse (Some 0) x |> Option.map ((+) 1)
 
     Seq.fold (fun m x -> Map.change x increment m) Map.empty xs
+
+let pairwise xs =
+    let helper arr =
+        match arr with
+        | [| x; y |] -> (x, y)
+        | _ -> failwith "this should never happen"
+
+    Seq.windowed 2 xs |> Seq.map helper
 
 let triplewise xs : seq<'a * 'a * 'a> =
     let helper arr =
