@@ -7,12 +7,14 @@ these problems. This ended up being a vector rotation problem.
 
 In two dimensions, you can rotate a vector by angle θ by multiplying it by the matrix
 
+|       |        |
 |-------|--------|
 | cos θ | -sin θ |
 | sin θ |  cos θ |
 
 For 90 degrees, this ends up being
 
+|       |        |
 |-------|--------|
 | 0     | -1     |
 | 1     |  0     |
