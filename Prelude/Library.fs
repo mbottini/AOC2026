@@ -230,6 +230,13 @@ let tuple4 xs =
 let merge (m1: Map<'a, 'b>) (m2: Map<'a, 'b>) =
     Seq.fold (fun acc (k, v) -> Map.add k v acc) m1 (Map.toSeq m2)
 
+let cartesianProduct xs ys =
+    seq {
+        for x in xs do
+            for y in ys do
+                yield (x, y)
+    }
+
 let runner part1 part2 args =
     try
         let (flag, filename) =
