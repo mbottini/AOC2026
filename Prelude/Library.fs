@@ -235,6 +235,20 @@ let cartesianProduct xs ys =
                 yield (x, y)
     }
 
+let rec transpose xss =
+    let tryTail xs =
+        match xs with
+        | [] -> []
+        | _ :: xs' -> xs'
+
+    if List.forall List.isEmpty xss then
+        Seq.empty
+    else
+        seq {
+            yield List.collect (List.tryHead >> Option.toList) xss
+            yield! List.map tryTail xss |> transpose
+        }
+
 let runner part1 part2 args =
     try
         let (flag, filename) =
