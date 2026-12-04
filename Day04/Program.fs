@@ -36,7 +36,7 @@ let chunk n xs =
 
     aux [] [] xs
 
-let slice n xs = chunk n xs |> List.map List.head
+let slices n xs = chunk n xs |> transpose
 
 let rec drop n xs =
     if n = 0 then
@@ -54,7 +54,7 @@ let rec validSlice cs =
 
 let hasPrefixN cs n =
     let length = List.length cs
-    seq { 0 .. n - 1 } |> Seq.forall (fun i -> slice n (drop i cs) |> validSlice)
+    slices n cs |> Seq.forall validSlice
 
 let minPrefixSize cs =
     seq { 1 .. List.length cs } |> Seq.find (hasPrefixN cs)
