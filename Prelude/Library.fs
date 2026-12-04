@@ -158,8 +158,6 @@ let groupby f xs =
 let take n xs =
     enumerate 0 xs |> takeWhile (fun (idx, _) -> idx < n) |> Seq.map snd
 
-let drop = Seq.skip
-
 let foldl = Seq.fold
 
 let concat = Seq.concat
