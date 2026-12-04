@@ -25,8 +25,6 @@ let parseFile: seq<string> -> seq<list<Color>> = Seq.map parseLine
 
 let isEqual c1 c2 = c1 = c2 || c1 = Any || c2 = Any
 
-let allColors = [ Red; Orange; Yellow; Green; Blue; Violet ]
-
 let chunk n xs =
     let rec aux acc curr xs =
         match xs with
@@ -37,14 +35,6 @@ let chunk n xs =
     aux [] [] xs
 
 let slices n xs = chunk n xs |> transpose
-
-let rec drop n xs =
-    if n = 0 then
-        xs
-    else
-        match xs with
-        | [] -> []
-        | _ :: xs' -> drop (n - 1) xs'
 
 let rec validSlice cs =
     match cs with
