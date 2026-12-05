@@ -9,45 +9,21 @@ type Command =
     | Octal
     | Backspace
 
-let evalAppend x cmd =
-    match x, cmd with
-    | 0, Append y -> y
-    | n, Append y -> 10 * n + y
-    | _ -> failwith "evalAppend error"
+let evalAppend x y = if x = 0 then y else 10 * x + y
 
-let evalMultiply x cmd =
-    match cmd with
-    | Multiply y -> x * y
-    | _ -> failwith "evalMultiply error"
+let evalReplace x y z =
+    (string x).Replace(string y, string z) |> int
 
-let evalDivide x cmd =
-    match cmd with
-    | Divide y -> x / y
-    | _ -> failwith "evalDivide error"
-
-let evalReplace x cmd =
-    match cmd with
-    | Replace(y, z) -> (string x).Replace(string y, string z) |> int
-    | _ -> failwith "evalReplace error"
-
-let evalOctal x cmd =
-    match cmd with
-    | Octal -> sprintf "%o" x |> int
-    | _ -> failwith "evalOctal error"
-
-let evalBackspace x cmd =
-    match cmd with
-    | Backspace -> x / 10
-    | _ -> failwith "evalBackspace error"
+let evalOctal x = sprintf "%o" x |> int
 
 let eval x cmd =
     match cmd with
-    | Append _ -> evalAppend x cmd
-    | Multiply _ -> evalMultiply x cmd
-    | Divide _ -> evalDivide x cmd
-    | Replace _ -> evalReplace x cmd
-    | Octal -> evalOctal x cmd
-    | Backspace -> evalBackspace x cmd
+    | Append y -> evalAppend x y
+    | Multiply y -> x * y
+    | Divide y -> x / y
+    | Replace(y, z) -> evalReplace x y z
+    | Octal -> evalOctal x
+    | Backspace -> x / 10
 
 let evalCmds: seq<Command> -> int = foldl eval 0
 
