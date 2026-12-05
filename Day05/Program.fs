@@ -91,38 +91,28 @@ let getResult result =
 let parseFile: seq<string> -> list<Command> =
     Seq.head >> run (sepBy1 parseButton spaces1) >> getResult
 
-let buttonPermutations n cmds =
-    let rec aux acc n =
-        match n with
-        | 0 -> acc
-        | _ -> aux (List.collect (fun c -> List.map (fun xs -> c :: xs) acc) cmds) (n - 1)
-
-    aux [ [] ] n
-
-
-let part1 cmds =
-    buttonPermutations 3 cmds
-    |> List.map evalCmds
-    |> Set.ofList
-    |> Seq.sum
-    |> string
-
 let nextNums cmds x = List.map (eval x) cmds |> Set.ofList
 
-let part2 cmds =
-    let rec aux acc curr =
-        let nextBfs =
-            Seq.collect (nextNums cmds) curr |> Seq.filter (fun x -> x < 10000) |> Set.ofSeq
+let numBfs cmds =
+    let aux acc curr =
+        let res =
+            Seq.collect (nextNums cmds) curr
+            |> Seq.filter (fun x -> x < 10000)
+            |> Set.ofSeq
+            |> flip Set.difference acc
 
-        let acc' = Set.union acc nextBfs
-
-        if Set.count acc = Set.count acc' then
-            acc
+        if Set.isEmpty res then
+            None
         else
-            aux acc' (Set.difference nextBfs acc)
+            Some(res, (Set.union acc res, res))
 
-    aux Set.empty (Set.singleton 0) |> Seq.sum |> string
+    Seq.unfold (uncurry aux) (Set.empty, Set.singleton 0)
 
+let part1 cmds =
+    numBfs cmds |> Seq.take 3 |> Set.unionMany |> Seq.sum |> string
+
+let part2 cmds =
+    numBfs cmds |> Set.unionMany |> Seq.sum |> string
 
 [<EntryPoint>]
 let main args =
