@@ -5,5 +5,6 @@
   <Project Path="Day04/Day04.fsproj" />
   <Project Path="Day05/Day05.fsproj" />
   <Project Path="Day06/Day06.fsproj" />
+  <Project Path="Day07/Day07.fsproj" />
   <Project Path="Prelude/Prelude.fsproj" />
 </Solution>
