@@ -78,6 +78,18 @@ let rec repeatedly f =
         yield! repeatedly f
     }
 
+let takeUntil predicate (sq: seq<'a>) =
+    seq {
+        use e = sq.GetEnumerator()
+        let mutable go = true
+
+        while go && e.MoveNext() do
+            yield e.Current
+
+            if predicate e.Current then
+                go <- false
+    }
+
 let product xs = Seq.fold (*) 1 xs
 
 let intersperse x xs =
@@ -234,6 +246,18 @@ let cartesianProduct xs ys =
             for y in ys do
                 yield (x, y)
     }
+
+let rec cartesianArbitrary (xss: list<list<'a>>) : list<list<'a>> =
+    match xss with
+    | [] -> [ [] ]
+    | xs :: rest ->
+        let restProduct = cartesianArbitrary rest
+
+        [
+            for x in xs do
+                for tail in restProduct do
+                    yield x :: tail
+        ]
 
 let rec transpose xss =
     let tryTail xs =
