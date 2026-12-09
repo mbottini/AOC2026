@@ -29,14 +29,15 @@ let parseFile sq =
 
 #nowarn "40"
 let generateSeq seed =
+    let aux xs n =
+        Seq.skip n xs |> Seq.take (n + 1) |> Seq.rev
+
     let rec sq =
         Seq.cache (
             seq {
                 yield! seed
 
-                yield!
-                    Seq.initInfinite id
-                    |> Seq.collect (fun n -> Seq.skip n sq |> Seq.take (n + 1) |> Seq.rev)
+                yield! Seq.initInfinite id |> Seq.collect (aux sq)
             }
         )
 
